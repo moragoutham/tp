@@ -11,6 +11,7 @@ const beginBtn = document.getElementById('begin');
 const ecg = document.getElementById('ecg');
 const ecgCtx = ecg.getContext('2d');
 const fx = document.getElementById('fx');
+const root = document.documentElement;
 
 const DUR = 52;
 const TUNING = 1;
@@ -148,6 +149,8 @@ function scheduleFlick() {
 window.addEventListener('pointermove', (e) => {
   clampedX = (e.clientX / window.innerWidth - 0.5) * 2;
   clampedY = (e.clientY / window.innerHeight - 0.5) * 2;
+  root.style.setProperty('--cursor-x', `${(e.clientX / window.innerWidth) * 100}%`);
+  root.style.setProperty('--cursor-y', `${(e.clientY / window.innerHeight) * 100}%`);
 });
 
 beginBtn.addEventListener('click', start);

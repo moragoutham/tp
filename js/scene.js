@@ -82,6 +82,41 @@ export function createScene(girlElement) {
 
   const glow = makeGlowTexture(64);
 
+  const ringGroup = new THREE.Group();
+  scene.add(ringGroup);
+
+  const ringPalette = [0xff5b62, 0xff8f5d, 0x8b6bff];
+  ringPalette.forEach((color, index) => {
+    const geom = new THREE.TorusGeometry(180 + index * 70, 5 + index * 1.2, 16, 90);
+    const mat = new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.16 + index * 0.05,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
+    const ring = new THREE.Mesh(geom, mat);
+    ring.position.set(0, 0, -500);
+    ring.rotation.x = index % 2 === 0 ? Math.PI / 2 : Math.PI / 3;
+    ring.userData.baseOpacity = mat.opacity;
+    ringGroup.add(ring);
+  });
+
+  const knot = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(140, 18, 160, 18),
+    new THREE.MeshBasicMaterial({
+      color: 0xff8ca7,
+      transparent: true,
+      opacity: 0.12,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    })
+  );
+  knot.position.set(0, 0, -520);
+  ringGroup.add(knot);
+
   const aura = new THREE.Sprite(new THREE.SpriteMaterial({
     map: glow, color: 0xff2545, transparent: true, opacity: 0.45,
     blending: THREE.AdditiveBlending, depthWrite: false
@@ -186,6 +221,17 @@ export function createScene(girlElement) {
     const aScale = 1 + pulse * 0.22 + Math.sin(t * 8) * 0.03 * pulse;
     aura.scale.set(950 * aScale * (0.92 + 0.12 * aScale), 950 * aScale, 1);
     aura.material.opacity += (auraTarget - aura.material.opacity) * Math.min(1, dt * 5);
+
+    ringGroup.rotation.y += dt * 0.16;
+    ringGroup.rotation.x = Math.sin(t * 0.4) * 0.12 + input.my * 0.06;
+    ringGroup.children.forEach((child, index) => {
+      const base = child.userData.baseOpacity || 0.14;
+      child.scale.setScalar(1 + pulse * 0.08 + index * 0.02);
+      child.rotation.z += dt * (index % 2 === 0 ? 0.22 : -0.16);
+      if (child.material) {
+        child.material.opacity = base + pulse * 0.16 + Math.sin(t * 3 + index) * 0.02;
+      }
+    });
 
     for (const cloud of [embers, dust, near]) {
       const g = cloud.geometry;
