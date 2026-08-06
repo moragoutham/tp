@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Page</title>
+</head>
+<body>
+  <button id="testButton">Click me</button>
+  <p id="output"></p>
+
+  <script>
+    const button = document.getElementById('testButton');
+    const output = document.getElementById('output');
+
+    button.addEventListener('click', () => {
+      output.textContent = 'Button was clicked!';
+    });
+  </script>
+</body>
+</html>
