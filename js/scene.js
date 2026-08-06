@@ -118,7 +118,7 @@ export function createScene(girlElement) {
   ringGroup.add(knot);
 
   const aura = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glow, color: 0xff2545, transparent: true, opacity: 0.45,
+    map: glow, color: 0xff2545, transparent: true, opacity: 0.65,
     blending: THREE.AdditiveBlending, depthWrite: false
   }));
   aura.position.set(0, -6, -700);
@@ -126,7 +126,7 @@ export function createScene(girlElement) {
   scene.add(aura);
 
   const moon = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glow, color: 0x4a1040, transparent: true, opacity: 0.6,
+    map: glow, color: 0x4a1040, transparent: true, opacity: 0.9,
     blending: THREE.AdditiveBlending, depthWrite: false
   }));
   moon.position.set(-420, 380, -2300);
@@ -134,7 +134,7 @@ export function createScene(girlElement) {
   scene.add(moon);
 
   const violet = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glow, color: 0x33207a, transparent: true, opacity: 0.5,
+    map: glow, color: 0x33207a, transparent: true, opacity: 0.78,
     blending: THREE.AdditiveBlending, depthWrite: false
   }));
   violet.position.set(520, -260, -1900);
@@ -208,19 +208,21 @@ export function createScene(girlElement) {
     const p = input.dolly;
     const swing = t * 0.05;
 
-    const targetRX = -input.my * 0.13 + Math.sin(swing) * 0.035;
-    const targetRY = input.mx * 0.24 + Math.cos(swing * 0.71) * 0.06 + Math.sin(t * 0.012) * 0.05;
+    const targetRX = -input.my * 0.22 + Math.sin(swing) * 0.09;
+    const targetRY = input.mx * 0.34 + Math.cos(swing * 0.71) * 0.12 + Math.sin(t * 0.018) * 0.09;
     camera.rotation.x += (targetRX - camera.rotation.x) * Math.min(1, dt * 4);
     camera.rotation.y += (targetRY - camera.rotation.y) * Math.min(1, dt * 4);
 
-    const dz = -160 * p;
+    const dz = -180 * p;
     camera.position.z += (dz - camera.position.z) * Math.min(1, dt * 1.2);
+    camera.position.x += Math.sin(t * 0.7) * dt * 14;
+    camera.position.y += Math.cos(t * 0.5) * dt * 8;
 
-    auraTarget = Math.max(0.4, auraTarget - dt * 0.7);
-    pulse = Math.max(0, pulse - dt * 3);
-    const aScale = 1 + pulse * 0.22 + Math.sin(t * 8) * 0.03 * pulse;
-    aura.scale.set(950 * aScale * (0.92 + 0.12 * aScale), 950 * aScale, 1);
-    aura.material.opacity += (auraTarget - aura.material.opacity) * Math.min(1, dt * 5);
+    auraTarget = Math.max(0.4, auraTarget - dt * 0.8);
+    pulse = Math.max(0, pulse - dt * 2.6);
+    const aScale = 1 + pulse * 0.36 + Math.sin(t * 8) * 0.07 * pulse;
+    aura.scale.set(950 * aScale * (0.9 + 0.2 * aScale), 950 * aScale, 1);
+    aura.material.opacity += (auraTarget - aura.material.opacity) * Math.min(1, dt * 4.8);
 
     ringGroup.rotation.y += dt * 0.16;
     ringGroup.rotation.x = Math.sin(t * 0.4) * 0.12 + input.my * 0.06;
@@ -244,8 +246,8 @@ export function createScene(girlElement) {
       g.attributes.position.needsUpdate = true;
     }
 
-    girlObj.rotation.y = Math.sin(t * 0.5) * 0.05 + input.mx * 0.1;
-    girlObj.rotation.x = -input.my * 0.04 + Math.cos(t * 0.4) * 0.02;
+    girlObj.rotation.y = Math.sin(t * 0.6) * 0.13 + input.mx * 0.16;
+    girlObj.rotation.x = -input.my * 0.08 + Math.cos(t * 0.45) * 0.05;
 
     renderer.render(scene, camera);
     composer.render();

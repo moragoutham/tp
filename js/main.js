@@ -19,6 +19,7 @@ const TUNING = 1;
 let ac = null;
 let started = false;
 let elapsed = 0;
+let autoStartTimer = null;
 const phase = () => Math.min(1, elapsed / DUR);
 
 let clampedX = 0, clampedY = 0;
@@ -128,6 +129,7 @@ function ecgDraw() {
 function start() {
   if (started) return;
   started = true;
+  if (autoStartTimer) clearTimeout(autoStartTimer);
   ac = new (window.AudioContext || window.webkitAudioContext)();
   overlay.classList.add('gone');
   nextBeat = 1.1;
@@ -155,6 +157,9 @@ window.addEventListener('pointermove', (e) => {
 
 beginBtn.addEventListener('click', start);
 overlay.addEventListener('click', start);
+autoStartTimer = window.setTimeout(() => {
+  if (!started) start();
+}, 1100);
 
 let last = performance.now();
 let orbit = 0;

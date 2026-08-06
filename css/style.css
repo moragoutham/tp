@@ -1,5 +1,5 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { height: 100%; overflow: hidden; background: #05040a; }
+html, body { height: 100%; overflow: hidden; background: #030208; }
 :root { --cursor-x: 50%; --cursor-y: 50%; }
 body {
   font-family: "Segoe UI", system-ui, sans-serif; cursor: default;
@@ -7,27 +7,45 @@ body {
 }
 body::before {
   content: "";
-  position: fixed; inset: -16%; z-index: 0; pointer-events: none;
-  background: radial-gradient(circle at var(--cursor-x) var(--cursor-y), rgba(255, 91, 96, 0.18) 0%, rgba(255, 91, 96, 0.08) 18%, rgba(120, 92, 255, 0.04) 35%, transparent 62%);
-  filter: blur(40px);
-  animation: drift 12s ease-in-out infinite alternate;
+  position: fixed; inset: -12%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--cursor-x) var(--cursor-y), rgba(255, 140, 170, 0.14) 0%, rgba(95, 65, 190, 0.09) 28%, transparent 62%);
+  filter: blur(36px);
+}
+
+.ambient-layer {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+}
+.orb, .ring {
+  position: absolute; border-radius: 999px; mix-blend-mode: screen;
+  filter: blur(2px);
+}
+.orb-a {
+  width: 220px; height: 220px; left: 8%; top: 14%;
+  background: radial-gradient(circle, rgba(255, 126, 152, 0.42), rgba(255, 126, 152, 0) 72%);
+}
+.orb-b {
+  width: 280px; height: 280px; right: 6%; bottom: 10%;
+  background: radial-gradient(circle, rgba(136, 101, 255, 0.34), rgba(136, 101, 255, 0) 70%);
+}
+.ring-a {
+  width: 500px; height: 500px; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 167, 188, 0.16);
+}
+.ring-b {
+  width: 640px; height: 640px; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  border: 1px solid rgba(138, 113, 255, 0.12);
 }
 
 #fx {
   position: fixed; inset: 0; z-index: 1; isolation: isolate;
-  background: radial-gradient(ellipse at 42% 46%, #24101f 0%, #08050e 55%, #020107 100%);
+  background: radial-gradient(ellipse at 45% 42%, #251018 0%, #09060d 55%, #020107 100%);
   transition: filter 6s ease;
 }
-#fx::before, #fx::after {
-  content: ""; position: absolute; inset: -10%; pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 92, 117, 0.16), transparent 40%), radial-gradient(circle at 80% 20%, rgba(143, 102, 255, 0.14), transparent 38%);
-  animation: bloomFloat 10s ease-in-out infinite alternate;
-}
-#fx::after { inset: -20%; opacity: 0.65; filter: blur(18px); animation-duration: 14s; }
 body.end #fx { filter: brightness(0.1) saturate(0.3); }
 
 #three, #dom3 { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
 #three { z-index: 1; }
+#dom3 { z-index: 3; pointer-events: none; }
 #dom { z-index: 2; pointer-events: none; }
 
 #fx.flicker { animation: flick 0.28s steps(1, end) 1; }
@@ -47,12 +65,41 @@ body.end #fx { filter: brightness(0.1) saturate(0.3); }
   0% { transform: translate3d(0, 0, 0) scale(0.98); }
   100% { transform: translate3d(3%, -4%, 0) scale(1.08); }
 }
+@keyframes scenePulse {
+  0% { filter: saturate(1.04) brightness(1); }
+  100% { filter: saturate(1.24) brightness(1.08); }
+}
+@keyframes driftOrb {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(24px, -34px, 0) scale(1.12); }
+}
+@keyframes spinRing {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes spinRingReverse {
+  0% { transform: translate(-50%, -50%) rotate(360deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
 
 .css3-girl {
   position: absolute;
-  width: 600px;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: min(700px, 76vw);
   aspect-ratio: 8 / 9;
   opacity: 1;
+  pointer-events: none;
+}
+.css3-girl::before {
+  content: "";
+  position: absolute;
+  inset: 3% 5% 1% 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 146, 176, 0.20), rgba(255, 146, 176, 0));
+  filter: blur(38px);
+  z-index: -1;
 }
 .css3-girl .girl {
   position: relative;
@@ -62,7 +109,7 @@ body.end #fx { filter: brightness(0.1) saturate(0.3); }
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 24px 80px rgba(90, 0, 20, 0.5));
+  filter: drop-shadow(0 24px 78px rgba(110, 0, 26, 0.30));
 }
 
 #bodyG { transform-box: fill-box; transform-origin: center bottom; }
@@ -134,8 +181,8 @@ body.end .vignette {
 #ecg {
   position: fixed; left: 50%; bottom: 4vh; z-index: 7;
   transform: translateX(-50%);
-  width: min(340px, 64vw); height: 60px;
-  opacity: 0.85;
+  width: min(320px, 62vw); height: 54px;
+  opacity: 0.8;
   mix-blend-mode: screen;
   transition: opacity 5s ease;
 }
@@ -145,51 +192,52 @@ body.end #ecg { opacity: 0.22; }
 .overlay {
   position: fixed; inset: 0; z-index: 40;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  background: radial-gradient(ellipse at 50% 40%, #18070d 0%, #030204 70%);
+  background: linear-gradient(135deg, #12080f 0%, #040204 70%);
   overflow: hidden;
   transition: opacity 1.6s ease;
 }
-.overlay::before, .overlay::after {
-  content: ""; position: absolute; inset: -20%; pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 91, 96, 0.22) 0%, transparent 34%), radial-gradient(circle at 20% 80%, rgba(121, 95, 255, 0.14), transparent 34%);
-  filter: blur(40px);
-  animation: bloomFloat 8s ease-in-out infinite alternate;
-}
-.overlay::after { animation-duration: 12s; opacity: 0.7; }
 .overlay.gone { opacity: 0; pointer-events: none; }
 .overlay .jp {
   font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  color: #a04a52; font-size: 15px; letter-spacing: 0.6em; text-indent: 0.6em; opacity: 0.8;
+  color: #a76771; font-size: 15px; letter-spacing: 0.6em; text-indent: 0.6em; opacity: 0.95;
   text-transform: uppercase;
 }
 .overlay h1 {
   font-family: Georgia, "Times New Roman", serif; font-weight: 400;
-  color: #e8d8da; font-size: clamp(34px, 7vw, 64px);
+  color: #f3e4e7; font-size: clamp(34px, 7vw, 64px);
   letter-spacing: 0.35em; text-indent: 0.35em;
-  text-shadow: 0 0 30px rgba(255, 60, 90, 0.35), 0 0 70px rgba(255, 88, 125, 0.16);
-  animation: floatTitle 5.4s ease-in-out infinite alternate;
+  text-shadow: 0 0 24px rgba(255, 95, 120, 0.15);
 }
 .overlay .sub {
-  color: #7c5a63; font-size: 12px; letter-spacing: 0.45em; text-indent: 0.45em; text-transform: uppercase;
+  color: #7f6870; font-size: 12px; letter-spacing: 0.45em; text-indent: 0.45em; text-transform: uppercase;
 }
 .overlay button {
   margin-top: 22px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #f0dfe2;
-  border: 1px solid rgba(216, 168, 174, 0.4);
-  padding: 12px 46px; font-size: 12px; letter-spacing: 0.5em; text-indent: 0.5em; text-transform: uppercase;
-  cursor: pointer; transition: all 0.4s ease;
-  backdrop-filter: blur(8px);
+  background: transparent; color: #f6e8ea;
+  border: 1px solid rgba(216, 168, 174, 0.3);
+  padding: 12px 44px; font-size: 12px; letter-spacing: 0.5em; text-indent: 0.5em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s ease;
 }
 .overlay button:hover {
-  background: rgba(216, 168, 174, 0.14);
-  box-shadow: 0 0 26px rgba(255, 60, 90, 0.3);
+  background: rgba(216, 168, 174, 0.08);
   transform: translateY(-2px);
 }
-.overlay .hint { position: absolute; bottom: 26px; color: #60444c; font-size: 11px; letter-spacing: 0.3em; }
-@keyframes floatTitle {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(-4px); }
+.overlay .hint { position: absolute; bottom: 24px; color: #605056; font-size: 11px; letter-spacing: 0.3em; }
+@keyframes revealRise {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes swayBody {
+  0% { transform: translateX(-3px) scale(1); }
+  100% { transform: translateX(3px) scale(1.01); }
+}
+@keyframes pulseSvg {
+  0% { transform: scale(0.98); filter: drop-shadow(0 24px 80px rgba(90, 0, 20, 0.45)); }
+  100% { transform: scale(1.01); filter: drop-shadow(0 30px 90px rgba(145, 0, 27, 0.6)); }
+}
+@keyframes ecgPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.84; }
+  50% { transform: translateX(-50%) scale(1.02); opacity: 1; }
 }
 
 .ending {
