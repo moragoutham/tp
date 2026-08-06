@@ -3,21 +3,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test Page</title>
-  <link rel="stylesheet" href="index.css">
+  <meta name="theme-color" content="#05040a">
+  <title>The Last Breath</title>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <button id="testButton">Click me</button>
-  <p id="output"></p>
 
-  <script>
-    const button = document.getElementById('testButton');
-    const output = document.getElementById('output');
+<div id="fx">
+    <div id="three"></div>
+    <div id="dom3">
+      <div class="css3-girl" id="css3Girl">
+    <div class="girl">
+      <svg id="girlSvg" viewBox="0 0 800 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="iris" cx="40%" cy="28%" r="78%">
+            <stop offset="0%" stop-color="#f2646e"/>
+            <stop offset="38%" stop-color="#b0182c"/>
+            <stop offset="72%" stop-color="#6a0814"/>
+            <stop offset="100%" stop-color="#2e0309"/>
+          </radialGradient>
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7e2d7"/>
+            <stop offset="55%" stop-color="#edcabb"/>
+            <stop offset="100%" stop-color="#d4a091"/>
+          </linearGradient>
+          <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3d4476"/>
+            <stop offset="60%" stop-color="#1d203f"/>
+            <stop offset="100%" stop-color="#0f1126"/>
+          </linearGradient>
+          <linearGradient id="hairHi" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6b74bd"/>
+            <stop offset="100%" stop-color="#33395f" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="bloodG" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#a01720"/>
+            <stop offset="55%" stop-color="#5e0a10"/>
+            <stop offset="100%" stop-color="#2c0408"/>
+          </radialGradient>
+          <linearGradient id="tearG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8f0ff" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#aedeff" stop-opacity="0.55"/>
+          </linearGradient>
+          <linearGradient id="lipsShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b35c68"/>
+            <stop offset="100%" stop-color="#6f2430"/>
+          </linearGradient>
+          <g id="eyeDef">
+            <path class="sclera" d="M-50 -4 C -50 -32 -16 -43 0 -43 C 16 -43 50 -32 50 -4 C 50 21 16 29 0 29 C -16 29 -50 21 -50 -4 Z" fill="#fdf8f0"/>
+            <path class="scleraShade" d="M-42 4 C -20 16 20 16 42 4 C 34 24 16 28 0 28 C -16 28 -34 24 -42 4 Z" fill="#e8b7bd" opacity="0.35"/>
+            <circle class="iris" cx="0" cy="-2" r="23" fill="url(#iris)"/>
+            <circle class="iris" cx="0" cy="-2" r="23" fill="none" stroke="#2a040c" stroke-width="2.5"/>
+            <circle class="iris" cx="0" cy="-2" r="13" fill="#000" opacity="0.18"/>
+            <circle class="iris" cx="-5" cy="-9" r="6" fill="#ffb3bb" opacity="0.35"/>
+            <circle class="pupil" cx="0" cy="-2" r="8.5" fill="#100104"/>
+            <circle class="hl" cx="9" cy="-13" r="7" fill="#fff" opacity="0.95"/>
+            <circle class="hl" cx="-12" cy="-6" r="3.4" fill="#fff" opacity="0.6"/>
+            <circle class="hl" cx="19" cy="2" r="2" fill="#fff" opacity="0.45"/>
+            <path d="M-30 16 C -14 24 16 23 32 12" stroke="#c06a7a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <path class="lashTop" d="M-55 -6 C -53 -38 -16 -48 0 -46 C 18 -48 46 -34 55 -6" stroke="#1c1226" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M52 -14 L 68 -6 L 59 -1 Z" fill="#1c1226"/>
+            <path d="M-52 -14 L -68 -6 L -59 -1 Z" fill="#1c1226" opacity="0.9"/>
+            <path class="lashLow" d="M-46 10 C -18 22 18 22 44 8" stroke="#1c1226" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path class="lid">
+              <path d="M-58 -10 C -56 -44 -18 -53 0 -51 C 18 -53 54 -44 58 -10 L 58 46 L -58 46 Z" fill="url(#skin)"/>
+              <path d="M-52 40 C -18 49 18 49 52 40" stroke="#1c1226" stroke-width="5" stroke-linecap="round" fill="none"/>
+            </path>
+            <path class="brow" d="M-36 -58 C -22 -66 6 -70 26 -56" stroke="#3a2644" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+            <path class="tear" d="M-27 25 C -31 33 -32 39 -28 45 C -24 51 -18 50 -16 45 C -14 39 -18 31 -23 24 Z" fill="#a8d8f7" opacity="0"/>
+            <path class="streak" d="M-25 40 C -32 92 -27 132 -35 172" stroke="url(#tearG)" stroke-width="10" fill="none" opacity="0" stroke-linecap="round"/>
+          </g>
+        </defs>
 
-    button.addEventListener('click', () => {
-      output.textContent = 'Button was clicked!';
-    });
+        <path d="M400 128 C 470 128 545 173 565 260 C 583 335 591 424 590 560 L 592 700 C 592 760 555 785 510 760 C 500 795 450 800 440 760 L 400 742 L 360 760 C 350 800 300 795 290 760 C 245 785 208 760 208 700 L 210 560 C 209 424 217 335 235 260 C 255 173 330 128 400 128 Z" fill="url(#hair)"/>
+        <path d="M400 152 C 428 210 428 292 425 402 L 375 402 C 372 292 372 210 400 152 Z" fill="url(#hairHi)" opacity="0.5"/>
+
+        <g id="bodyG">
+          <path d="M120 900 C 138 782 206 716 330 692 L 470 692 C 594 716 662 782 680 900 Z" fill="#20233f"/>
+          <path d="M338 692 C 360 734 380 758 400 788 C 420 758 440 734 462 692 L 470 692 C 458 780 430 822 400 848 C 370 822 342 780 330 692 Z" fill="#191c33"/>
+          <path d="M336 692 C 356 832 385 892 400 900 L 400 900 C 415 892 444 832 464 692" stroke="#d9d6ee" stroke-width="4" opacity="0.4" fill="none"/>
+          <ellipse cx="400" cy="806" rx="86" ry="32" fill="url(#bloodG)"/>
+          <circle cx="348" cy="792" r="13" fill="#52080e" opacity="0.85"/>
+          <circle cx="444" cy="808" r="10" fill="#52080e" opacity="0.8"/>
+          <circle cx="416" cy="782" r="6" fill="#8a0f18" opacity="0.7"/>
+          <path d="M418 836 C 416 866 420 892 418 900 L 403 900 C 406 882 402 856 406 830 Z" fill="#52080e"/>
+        </g>
+
+        <rect x="371" y="548" width="58" height="74" rx="24" fill="#e9c6b9"/>
+        <path d="M371 556 C 385 584 400 596 429 592" stroke="#000" stroke-width="14" opacity="0.07" fill="none"/>
+        <rect x="383" y="556" width="12" height="62" rx="6" fill="#000" opacity="0.06"/>
+
+        <ellipse cx="400" cy="402" rx="126" ry="156" fill="url(#skin)"/>
+        <ellipse cx="400" cy="300" rx="112" ry="34" fill="#000" opacity="0.1"/>
+        <ellipse cx="400" cy="510" rx="96" ry="46" fill="url(#skin)" opacity="0.85"/>
+        <ellipse cx="316" cy="454" rx="28" ry="12" fill="#ef9aa6" opacity="0.18"/>
+        <ellipse cx="484" cy="454" rx="28" ry="12" fill="#ef9aa6" opacity="0.18"/>
+
+        <path d="M300 292 C 268 360 260 430 276 500 C 288 548 312 556 306 500 C 302 440 312 372 332 320 Z" fill="url(#hair)"/>
+        <path d="M500 292 C 532 360 540 430 524 500 C 512 548 488 556 494 500 C 498 440 488 372 468 320 Z" fill="url(#hair)"/>
+        <path d="M312 268 C 282 318 272 366 284 424 C 292 460 304 462 302 424 C 300 372 312 322 330 286 Z" fill="#454c78" opacity="0.7"/>
+        <path d="M488 268 C 518 318 528 366 516 424 C 508 460 496 462 498 424 C 500 372 488 322 470 286 Z" fill="#454c78" opacity="0.7"/>
+        <path d="M292 254 C 262 316 256 400 270 470 C 278 500 296 500 294 462 C 290 420 300 330 320 286 Z" fill="#454c78" opacity="0.5"/>
+
+        <g id="headG">
+          <use href="#eyeDef" transform="translate(343 404)"/>
+          <use href="#eyeDef" transform="translate(457 404) scale(-1 1)"/>
+          <path d="M400 436 C 405 442 401 449 397 453" stroke="#c99c92" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+          <path d="M374 506 C 388 521 412 521 426 506 C 417 517 383 517 374 506 Z" fill="url(#lipsShade)"/>
+          <path d="M376 505 C 386 511 414 511 424 505" stroke="#c96a78" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+          <path d="M420 508 C 436 514 446 530 450 566 C 455 576 446 578 441 572 C 438 542 430 522 416 516 Z" fill="url(#bloodG)"/>
+          <path d="M443 566 C 447 584 445 604 439 620" stroke="#a01720" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+          <path d="M452 514 C 462 520 468 536 472 560 C 476 574 464 576 460 566 C 456 544 452 528 446 518 Z" fill="#7c0e18" opacity="0.9"/>
+        </g>
+
+        <path d="M296 306 C 290 244 316 192 358 178 C 342 210 336 254 348 296 C 330 264 306 286 296 306 Z" fill="url(#hair)"/>
+        <path d="M348 300 C 344 238 352 196 392 182 C 376 212 372 256 380 302 C 366 270 352 288 348 300 Z" fill="url(#hair)"/>
+        <path d="M452 300 C 456 238 448 196 408 182 C 424 212 428 256 420 302 C 434 270 448 288 452 300 Z" fill="url(#hair)"/>
+        <path d="M504 306 C 510 244 484 196 442 178 C 458 210 464 250 452 312 C 462 264 484 286 504 306 Z" fill="url(#hair)"/>
+        <path d="M392 192 C 398 220 398 252 396 298 C 392 256 394 234 394 212 Z" fill="url(#hairHi)" opacity="0.7"/>
+        <path d="M340 206 C 336 236 342 262 352 290" stroke="#4d5485" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <path d="M460 206 C 464 236 458 262 448 290" stroke="#4d5485" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+      </svg>
+      <span class="drop d1"></span>
+      <span class="drop d2"></span>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="ecg" width="340" height="60"></canvas>
+  <div class="vignette"></div>
+  <div class="grain g1"></div>
+  <div class="grain g2"></div>
+
+  <div class="ending" id="ending">
+    <p class="jp">さよなら</p>
+    <p class="en">goodbye...</p>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <p class="jp">最後の呼吸</p>
+    <h1>LAST BREATH</h1>
+    <p class="sub">she is fading &mdash; don't let go</p>
+    <button id="begin">enter</button>
+    <p class="hint">headphones recommended</p>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
   </script>
-  <script src="confetti.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
